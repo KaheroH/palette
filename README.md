@@ -18,4 +18,6 @@ Roles: `bg`, `surface`, `selection`, `muted`, `subtle`, `fg`, `fg_bright`, `erro
 
 `tests/nix.rs` evaluates `~/.config/nixos/themes/carnation.nix` (or `$PALETTE_NIX_THEME`) and fails if the compiled-in fallback has drifted from it. KaheroH/nixos is private, so set `PALETTE_SKIP_NIX_CHECK=1` where it isn't checked out.
 
+Spans on `palette.load` carry `peer = "theme_file"`, so a flowmap topology with a `theme_file` node draws the edge to the file.
+
 `cargo run --example show` prints the active roles and reprints them on every reload.

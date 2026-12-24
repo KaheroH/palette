@@ -253,7 +253,12 @@ impl Theme {
         toml::to_string(self).expect("a Theme always serializes")
     }
 
-    #[instrument(level = "debug", name = "palette.load", fields(path = %path.display()), err(level = "debug"))]
+    #[instrument(
+        level = "info",
+        name = "palette.load",
+        fields(path = %path.display(), peer = "theme_file"),
+        err(level = "debug")
+    )]
     pub fn load(path: &Path) -> Result<Self, Error> {
         let text = std::fs::read_to_string(path).map_err(|source| Error::Read {
             path: path.into(),
