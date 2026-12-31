@@ -8,6 +8,8 @@ use crate::Rgb;
 
 pub use crate::role_fns::*;
 
+pub mod chrome;
+
 pub const fn color(c: Rgb) -> Color {
     Color::Rgb(c.r, c.g, c.b)
 }

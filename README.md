@@ -14,6 +14,8 @@ Style::new().fg(palette::tui::fg()).bg(palette::tui::bg())
 - If the file is missing or broken at startup, the crate falls back to compiled-in Carnation and logs why.
 - `$PALETTE_FILE` overrides the path.
 
+`palette::tui::chrome` is the shared look of my TUIs, taken from spyglass: `frame` splits the screen into a one-row header and footer around the body, `bar` puts a line on `surface`, `header("app", segments)` joins segments with ` │ `, `hints` and `problem` fill the footer (a warning or error replaces the hints for `PROBLEM_SECS`), `block(title, focused)` is a square-bordered pane in `accent` or `selection`, `selected(focused)` is the selected-row style, and `Mark` is the `● ○ ◌ ▲ ✖` health marks.
+
 Roles: `bg`, `surface`, `selection`, `muted`, `subtle`, `fg`, `fg_bright`, `error`, `warn`, `ok`, `info`, `accent`, `highlight`. To add one, add it to the `roles!` list in `src/lib.rs`, to `src/carnation.rs`, and to every theme file's `roles`.
 
 `tests/nix.rs` evaluates `~/.config/nixos/themes/carnation.nix` (or `$PALETTE_NIX_THEME`) and fails if the compiled-in fallback has drifted from it. KaheroH/nixos is private, so set `PALETTE_SKIP_NIX_CHECK=1` where it isn't checked out.
